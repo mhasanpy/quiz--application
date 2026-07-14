@@ -1,0 +1,53 @@
+{% extends 'dependencies.html' %}
+{% block content %}
+<main class="quiz-wrapper">
+  <section class="quiz-card">
+    <header class="quiz-header">
+      <div class="quiz-brand">
+        <span class="logo-icon"><i class="fa-brands fa-python"></i></span><div>
+          <h1>Python & <span>Django</span> Quiz</h1><p class="quiz-subtitle">25 Questions &bull; 1 points per correct answer</p>
+        </div>
+      </div>
+      <div class="quiz-status">
+        <span class="badge"><i class="fas fa-clock"></i><span id="displaytimer">00:00</span></span>
+      </div>
+    </header>
+    <div class="progress-section">
+      <div class="progress-info">
+        <span>Your Progress</span><span id="answeredCount">0 / {{ questions|length }}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    {% if questions %}
+      <form method="post">
+        {% csrf_token %}
+        {% for q in questions %}
+          <fieldset class="question-block">
+            <legend>
+              <span class="question-number">Question {{ forloop.counter }}</span>{{ q.question }}
+            </legend>
+            <div class="options-grid">
+              {% for option, text in q.options %}
+                <label class="option-btn" for="question-{{ q.id }}-{{ option }}"><input class="option-input" type="radio" name="question_{{ q.id }}" id="question-{{ q.id }}-{{ option }}" value="{{ option }}" /><span class="letter">{{ forloop.counter }}</span><span class="option-text">{{ text }}</span></label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+        <input id="timer" type="hidden" name="timer" value="0" />
+        <div class="quiz-actions">
+          <span class="question-counter">Review your answers before submitting.</span><button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit Quiz</button>
+        </div>
+      </form>
+    {% else %}
+      <div class="empty-quiz">
+        <i class="fas fa-circle-question"></i><h2>No questions available</h2><p>Please add questions from the admin panel.</p>
+      </div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
+{% block script %}
+  <script>const inputs=document.querySelectorAll('.option-input'),total={{ questions|length }},answered=document.getElementById('answeredCount'),progress=document.getElementById('progressFill'),timerOutput=document.getElementById('displaytimer'),timerInput=document.getElementById('timer');let seconds=0;function updateProgress(){const count=new Set([...inputs].filter(i=>i.checked).map(i=>i.name)).size;answered.textContent=`${count} / ${total}`;progress.style.width=total?`${count/total*100}%`:'0%'}inputs.forEach(i=>i.addEventListener('change',updateProgress));setInterval(()=>{seconds++;timerOutput.textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;timerInput.value=seconds},1000);</script>
+{% endblock %}

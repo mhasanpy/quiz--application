@@ -1,0 +1,59 @@
+{% load static %}
+
+<nav class="site-navbar">
+    <a class="nav-brand" href="{% url 'home' %}">
+        <span class="logo-icon"><i class="fas fa-code"></i></span>
+        <span>quiz-application</span>
+    </a>
+
+    <button class="nav-toggler" id="navToggler" type="button" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li>
+            <a class="nav-link" href="{% url 'home' %}">
+                <i class="fas fa-house"></i> Home
+            </a>
+        </li>
+        {% if request.user.is_staff %}
+        <li>
+            <a class="nav-link" href="{% url 'addQuestion' %}">
+                <i class="fas fa-circle-plus"></i> Add Question
+            </a>
+        </li>
+        <li>
+            <a class="nav-link" href="{% url 'examResults' %}">
+                <i class="fas fa-chart-column"></i> Exam Results
+            </a>
+        </li>
+        {% endif %}
+        {% if not request.user.is_authenticated %}
+        <li>
+            <a class="nav-link" href="{% url 'login' %}">
+                <i class="fas fa-right-to-bracket"></i> Login
+            </a>
+        </li>
+        <li>
+            <a class="nav-link" href="{% url 'register' %}">
+                <i class="fas fa-user-plus"></i> Register
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+
+    {% if request.user.is_authenticated %}
+    <div class="nav-right">
+        <span class="nav-greet">Hello, <span class="user-name">{{ request.user }}</span></span>
+        <a class="nav-link nav-logout" href="{% url 'logout' %}">
+            <i class="fas fa-right-from-bracket"></i> Logout
+        </a>
+    </div>
+    {% endif %}
+</nav>
+
+<script>
+    document.getElementById('navToggler').addEventListener('click', function () {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+</script>

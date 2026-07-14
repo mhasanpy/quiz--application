@@ -1,0 +1,38 @@
+{% extends 'dependencies.html' %}
+
+{% block content %}
+  <div class="result-wrapper">
+    <div class="result-card">
+      <div class="result-icon">
+        <i class="fas fa-trophy"></i>
+      </div>
+
+      <div class="result-score">
+        {{ score }}<span>/ {{ total_score }}</span>
+      </div>
+      <div class="result-label">Your Score</div>
+      <div class="result-message">Thank you for completing the exam.</div>
+
+      <div class="result-stats">
+        <div class="stat-item">
+          <div class="stat-value correct-stat">{{ correct }}</div>
+          <div class="stat-label">Correct</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value wrong-stat">{{ wrong }}</div>
+          <div class="stat-label">Wrong</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ percent }}%</div>
+          <div class="stat-label">Percentage</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">{{ time }}s</div>
+          <div class="stat-label">Time Taken</div>
+        </div>
+      </div>
+
+      <a href="{% url 'home' %}" class="btn btn-success"><i class="fas fa-rotate-right"></i> Take Exam Again</a>
+    </div>
+  </div>
+{% endblock %}

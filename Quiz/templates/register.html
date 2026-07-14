@@ -1,0 +1,25 @@
+{% extends 'dependencies.html' %}
+
+{% block content %}
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-icon">
+          <i class="fas fa-user-plus"></i>
+        </div>
+        <h1>Register</h1>
+        <p>Create a new account</p>
+      </div>
+
+      <form method="POST" action="">
+        {% csrf_token %}
+        <div class="styled-form">{{ form.as_p }}</div>
+        <button class="btn btn-primary btn-block" type="submit"><i class="fas fa-user-plus"></i> Create Account</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="{% url 'login' %}">Login</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
